@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>生命徵象紀錄器</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="container">
+    <h1 class="page-title">生命徵象紀錄器</h1>
+
+    <!-- 統計列 -->
+    <div class="stats-bar" id="statsBar"></div>
+
+    <!-- 輸入卡片 -->
+    <form id="vitalsForm" class="card">
+      <div class="card-header">
+        <span class="icon">📋</span> 新增生命徵象
+      </div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="heartRate">💓 心跳</label>
+          <input type="number" id="heartRate" min="0" max="300" placeholder="例如 72" required>
+          <span class="form-unit">單位：次/分鐘（bpm）</span>
+        </div>
+        <div class="form-group">
+          <label for="bloodPressure">🩺 血壓</label>
+          <input type="text" id="bloodPressure" placeholder="例如 120/80" required>
+          <span class="form-unit">單位：mmHg</span>
+        </div>
+        <div class="form-group">
+          <label for="temperature">🌡️ 體溫</label>
+          <input type="number" id="temperature" step="0.1" min="30" max="45" placeholder="例如 36.5" required>
+          <span class="form-unit">單位：°C</span>
+        </div>
+        <div class="form-group">
+          <label for="respiratoryRate">🫁 呼吸頻率</label>
+          <input type="number" id="respiratoryRate" min="0" max="100" placeholder="例如 16" required>
+          <span class="form-unit">單位：次/分鐘</span>
+        </div>
+      </div>
+      <button type="submit" class="btn btn-primary">＋ 新增紀錄</button>
+    </form>
+
+    <!-- 紀錄卡片 -->
+    <div id="records" class="card">
+      <div class="card-header">
+        <span class="icon">📜</span> 紀錄列表
+      </div>
+      <input type="text" id="searchInput" class="search-box" placeholder="🔍 搜尋關鍵字…">
+      <ul id="recordList" class="record-list"></ul>
+    </div>
+
+    <footer class="page-footer">© 2026 生命徵象紀錄器 · 資料儲存於本機</footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
